@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# PyInstaller 构建产物
+build/
+dist/
+TEMP/
+*.manifest
+
+# 打包产物（体积大，不入库）
+圆明园时光之旅安装包.zip
+*.exe
+
+# IDE / 工具
+.kiro/
+.vscode/
+.idea/
+
+# 系统文件
+Thumbs.db
+.DS_Store
