@@ -19,6 +19,8 @@ TEMP/
 .kiro/
 .vscode/
 .idea/
+.workbuddy/
+*.miora
 
 # 系统文件
 Thumbs.db

@@ -91,12 +91,12 @@ QUESTIONS = {
 
 # 时代分区：格号范围 -> (名称, 底色)
 ERAS = [
-    (1, 12, "康熙赐园", (238, 227, 202)),
-    (13, 26, "雍正御园", (232, 218, 193)),
-    (27, 58, "乾隆鼎盛", (246, 237, 208)),
-    (59, 66, "嘉道中衰", (222, 212, 197)),
-    (67, 84, "庚申劫难", (213, 197, 191)),
-    (85, 100, "涅槃新生", (223, 233, 214)),
+    (1, 12, "康熙赐园", (242, 232, 207)),
+    (13, 26, "雍正御园", (235, 223, 196)),
+    (27, 58, "乾隆鼎盛", (249, 239, 211)),
+    (59, 66, "嘉道中衰", (227, 217, 199)),
+    (67, 84, "庚申劫难", (221, 205, 197)),
+    (85, 100, "涅槃新生", (224, 234, 216)),
 ]
 
 WIN_BODY = ("恭喜 {name}！从 1707 年的赐园起点，走到今天的遗址公园，"
@@ -109,7 +109,7 @@ def era_of(cell):
     for lo, hi, name, color in ERAS:
         if lo <= cell <= hi:
             return name, color
-    return "时光之路", (246, 241, 224)
+    return "时光之路", (244, 236, 214)
 
 
 # ---------------------------------------------------------------- 尺寸布局
@@ -121,35 +121,53 @@ FOOT_Y = BOARD_Y + BOARD_PX
 PANEL_X = BOARD_X + BOARD_PX + 20
 W, H = 960, 720
 
-DICE_RECT = pygame.Rect(PANEL_X, 160, 84, 84)
-ROLL_BUTTON_RECT = pygame.Rect(PANEL_X, 256, 180, 42)
+PANEL_RECT = pygame.Rect(PANEL_X - 12, 14, 274, H - 28)
+CONTENT_X = PANEL_X + 4
+DICE_RECT = pygame.Rect(767, 174, 76, 76)
+ROLL_BUTTON_RECT = pygame.Rect(CONTENT_X, 258, 248, 40)
 CARD_RECT = pygame.Rect(190, 170, 580, 320)
 QUIZ_RECT = pygame.Rect(190, 140, 580, 400)
-QUIZ_OPTION_RECTS = [pygame.Rect(230, 292 + i * 56, 500, 46) for i in range(4)]
+QUIZ_OPTION_RECTS = [pygame.Rect(230, 280 + i * 54, 500, 44) for i in range(4)]
 
 # ---------------------------------------------------------------- 颜色
+# 清宫御苑 · 水墨丹青：宣纸、朱砂、鎏金、松烟墨、青瓷
 
-BG = (38, 42, 50)
-PANEL_BG = (28, 32, 38)
-TEXT = (232, 232, 232)
-TEXT_DIM = (150, 155, 165)
-TEXT_GOLD = (250, 210, 90)
-CELL_GOAL = (248, 202, 78)
-GRID_LINE = (185, 175, 150)
-FRAME = (74, 52, 30)
-BRIDGE_DARK = (150, 54, 38)
-BRIDGE_LIGHT = (210, 166, 88)
-ASH_DARK = (72, 52, 46)
-ASH_LIGHT = (172, 74, 52)
-TOKEN_EDGE = (30, 30, 30)
-BUTTON = (70, 130, 240)
-BUTTON_OFF = (90, 96, 106)
-PLAYER_COLORS = [(214, 64, 64), (64, 110, 214), (36, 150, 84), (236, 150, 36)]
-CARD_BG = (250, 246, 235)
+BG = (28, 27, 25)
+PANEL_BG = (246, 238, 218)
+TEXT = (52, 46, 38)
+TEXT_DIM = (118, 108, 92)
+TEXT_GOLD = (158, 98, 40)
+GOLD = (196, 152, 72)
+GOLD_LIGHT = (232, 196, 120)
+GOLD_DARK = (132, 96, 42)
+VERMILION = (168, 52, 40)
+VERMILION_LIGHT = (198, 72, 52)
+LACQUER = (76, 38, 30)
+LACQUER_DARK = (48, 24, 20)
+CELADON = (86, 128, 114)
+INK_SOFT = (96, 88, 76)
+PARCHMENT = (246, 238, 218)
+PARCHMENT_ALT = (238, 229, 207)
+PARCHMENT_DEEP = (224, 212, 186)
+INK = (48, 44, 38)
+
+CELL_GOAL = (238, 196, 104)
+GRID_LINE = (196, 180, 144)
+FRAME = (92, 50, 36)
+BRIDGE_DARK = (158, 58, 42)
+BRIDGE_LIGHT = (226, 184, 104)
+ASH_DARK = (66, 52, 48)
+ASH_LIGHT = (158, 68, 52)
+TOKEN_EDGE = (120, 88, 38)
+BUTTON = (172, 54, 42)
+BUTTON_HOVER = (200, 74, 52)
+BUTTON_OFF = (142, 132, 116)
+PLAYER_COLORS = [(194, 58, 50), (56, 104, 168), (52, 138, 102), (214, 142, 44)]
+CARD_BG = (248, 241, 224)
 CARD_BORDER = (168, 60, 40)
-CARD_TITLE = (150, 60, 40)
-CARD_TEXT = (70, 60, 50)
-CARD_DIM = (120, 110, 95)
+CARD_TITLE = (146, 48, 36)
+CARD_TEXT = (58, 52, 44)
+CARD_DIM = (132, 118, 98)
 
 # ---------------------------------------------------------------- 节奏参数
 
@@ -210,48 +228,35 @@ def find_font_file(filename):
 
 
 def load_fonts():
-    """中文字体加载：尝试多个中文字体，确保兼容性。"""
-    # 优先级列表：微软雅黑 > 宋体 > 黑体
-    font_candidates = [
-        ('msyh.ttc', 'Microsoft YaHei'),
-        ('msyhbd.ttc', 'Microsoft YaHei Bold'),
-        ('simsun.ttc', 'SimSun'),
-        ('simhei.ttf', 'SimHei'),
-        ('simkai.ttf', 'KaiTi'),
-        ('STZHONGS.TTF', 'STZhongsong'),
-    ]
-    
-    def pick(size):
-        font_path = None
-        
-        # 尝试查找字体文件
-        for filename, fontname in font_candidates:
+    """中文字体加载：楷体题字 / 宋体小标 / 雅黑正文，逐级兜底确保兼容性。"""
+    sans = ['msyh.ttc', 'msyhbd.ttc', 'Deng.ttf', 'simhei.ttf', 'simsun.ttc']
+    bold = ['msyhbd.ttc', 'msyh.ttc', 'Dengb.ttf', 'simhei.ttf', 'simsun.ttc']
+    kai = ['simkai.ttf', 'STKAITI.TTF', 'STXINGKA.TTF', 'simsun.ttc', 'msyh.ttc']
+    song = ['simsun.ttc', 'STZHONGS.TTF', 'msyhbd.ttc', 'msyh.ttc']
+
+    def pick(size, candidates):
+        for filename in candidates:
             font_path = find_font_file(filename)
             if font_path:
-                break
-        
-        # 如果找到字体文件，使用它
-        if font_path:
-            try:
-                return pygame.font.Font(font_path, size)
-            except:
-                pass
-        
-        # 兜底：使用 pygame 默认字体
+                try:
+                    return pygame.font.Font(font_path, size)
+                except Exception:
+                    pass
         try:
             return pygame.font.Font(None, size)
-        except:
-            # 最后的兜底：创建一个最小化的字体对象
+        except Exception:
             return pygame.font.Font(None, 24)
-    
+
     return {
-        "huge": pick(46),
-        "title": pick(30),
-        "big": pick(24),
-        "normal": pick(17),
-        "small": pick(14),
-        "cell": pick(13),
-        "marker": pick(16),
+        "huge": pick(48, kai),
+        "title": pick(26, song),
+        "big": pick(23, song),
+        "normal": pick(16, sans),
+        "small": pick(13, sans),
+        "cell": pick(12, bold),
+        "marker": pick(15, bold),
+        "seal": pick(17, kai),
+        "hero": pick(34, kai),
     }
 
 
@@ -276,6 +281,9 @@ def start_token_pos(idx):
 
 
 def ipt(pt):
+    """将单个点或点列转换为整数坐标。"""
+    if isinstance(pt[0], (tuple, list)):
+        return [(int(p[0]), int(p[1])) for p in pt]
     return (int(pt[0]), int(pt[1]))
 
 
@@ -287,95 +295,433 @@ def wrap_text(text, width):
     return [text[i:i + width] for i in range(0, len(text), width)]
 
 
-# ---------------------------------------------------------------- 绘制：棋盘
+def wrap_text_px(text, font, max_width):
+    """按实际像素宽度换行，兼容中文与数字/西文混排。"""
+    lines, cur = [], ""
+    for ch in text:
+        if ch == "\n":
+            lines.append(cur)
+            cur = ""
+            continue
+        trial = cur + ch
+        if font.size(trial)[0] <= max_width or not cur:
+            cur = trial
+        else:
+            lines.append(cur)
+            cur = ch
+    if cur:
+        lines.append(cur)
+    return lines
 
-def draw_board(surf, num_font, marker_font):
+
+def fit_text(text, font, max_width):
+    if font.size(text)[0] <= max_width:
+        return text
+    while text and font.size(text + "…")[0] > max_width:
+        text = text[:-1]
+    return text + "…"
+
+
+def blend(c1, c2, t):
+    return tuple(int(a + (b - a) * t) for a, b in zip(c1, c2))
+
+
+def draw_corner_brackets(surf, rect, color, length=14, width=2):
+    """四角回纹包角。"""
+    x1, y1, x2, y2 = rect.left, rect.top, rect.right, rect.bottom
+    for (sx, sy) in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
+        cx = x1 if sx > 0 else x2
+        cy = y1 if sy > 0 else y2
+        pygame.draw.line(surf, color, (cx, cy), (cx + sx * length, cy), width)
+        pygame.draw.line(surf, color, (cx, cy), (cx, cy + sy * length), width)
+        pygame.draw.line(surf, blend(color, PARCHMENT, 0.4),
+                         (cx + sx * 5, cy + sy * 5),
+                         (cx + sx * (length - 4), cy + sy * 5), 1)
+        pygame.draw.line(surf, blend(color, PARCHMENT, 0.4),
+                         (cx + sx * 5, cy + sy * 5),
+                         (cx + sx * 5, cy + sy * (length - 4)), 1)
+
+
+def draw_divider(surf, x1, x2, y, color=GOLD):
+    mid = (x1 + x2) // 2
+    line_color = blend(color, PARCHMENT, 0.45)
+    pygame.draw.line(surf, line_color, (x1, y), (mid - 9, y), 1)
+    pygame.draw.line(surf, line_color, (mid + 9, y), (x2, y), 1)
+    pygame.draw.polygon(surf, color, [(mid, y - 4), (mid + 5, y),
+                                      (mid, y + 4), (mid - 5, y)])
+
+
+def draw_seal(surf, rect, text, font, fill=VERMILION, fg=(250, 240, 220)):
+    """朱文方印，两字竖排。"""
+    pygame.draw.rect(surf, fill, rect, border_radius=3)
+    pygame.draw.rect(surf, blend(fill, (255, 255, 255), 0.28),
+                     rect, 1, border_radius=3)
+    pygame.draw.rect(surf, fg, rect.inflate(-5, -5), 1, border_radius=2)
+    chars = list(text)[:2]
+    if len(chars) == 1:
+        img = font.render(chars[0], True, fg)
+        surf.blit(img, img.get_rect(center=rect.center))
+    else:
+        for k, ch in enumerate(chars):
+            img = font.render(ch, True, fg)
+            cy = rect.y + rect.height * (0.29 + 0.42 * k)
+            surf.blit(img, img.get_rect(center=(rect.centerx, cy)))
+
+
+def quad_points(p0, p1, p2, steps=48):
+    pts = []
+    for k in range(steps + 1):
+        t = k / steps
+        u = 1 - t
+        pts.append((u * u * p0[0] + 2 * u * t * p1[0] + t * t * p2[0],
+                    u * u * p0[1] + 2 * u * t * p1[1] + t * t * p2[1]))
+    return pts
+
+
+def draw_lotus_watermark(surf, cx, cy, scale=1.0, color=(110, 145, 128)):
+    """淡墨莲花水印，用于卷轴留白点缀。"""
+    layer = pygame.Surface((int(120 * scale), int(120 * scale)), pygame.SRCALPHA)
+    c = (int(cx), int(cy))
+    ox, oy = 60 * scale, 66 * scale
+    rgba = (*color, 42)
+    for angle in (-62, -32, 0, 32, 62):
+        rad = math.radians(angle)
+        tip = (ox + math.sin(rad) * 42 * scale, oy - math.cos(rad) * 46 * scale)
+        left = (ox + math.sin(rad - 0.30) * 15 * scale, oy - 8 * scale)
+        right = (ox + math.sin(rad + 0.30) * 15 * scale, oy - 8 * scale)
+        pygame.draw.polygon(layer, rgba, [(ox, oy), left, tip, right])
+    pygame.draw.ellipse(layer, (*color, 32),
+                        (ox - 46 * scale, oy + 12 * scale,
+                         92 * scale, 14 * scale))
+    surf.blit(layer, (int(cx - ox), int(cy - oy)))
+
+
+# ---------------------------------------------------------------- 缓存美术图层
+
+ART = {}
+
+
+def ensure_art(fonts):
+    """首次渲染时生成并缓存静态水墨图层，避免每帧重复绘制。"""
+    if ART.get("fonts") is fonts:
+        return
+    ART.clear()
+    ART["fonts"] = fonts
+    ART["bg"] = build_desk_bg(fonts)
+    ART["board"] = build_board(fonts)
+    ART["panel"] = build_panel_base(fonts)
+    ART["setup"] = build_setup_bg(fonts)
+
+
+def build_desk_bg(fonts):
+    """深色紫檀案几底纹 + 棋盘漆框 + 起点卷轴页脚 + 面板外框。"""
+    s = pygame.Surface((W, H))
+    for y in range(H):
+        t = y / max(1, H - 1)
+        pygame.draw.line(s, blend((38, 34, 30), (22, 24, 23), t), (0, y), (W, y))
+    rng = random.Random(1707)
+    grain = pygame.Surface((W, H), pygame.SRCALPHA)
+    for _ in range(140):
+        x, y = rng.randrange(W), rng.randrange(H)
+        length = rng.randrange(30, 180)
+        pygame.draw.line(grain, (210, 180, 130, rng.randrange(4, 11)),
+                         (x, y), (x + length, y + rng.randrange(-2, 3)), 1)
+    s.blit(grain, (0, 0))
+
+    # 整窗外框
+    pygame.draw.rect(s, GOLD_DARK, (6, 6, W - 12, H - 12), 1)
+    draw_corner_brackets(s, pygame.Rect(6, 6, W - 12, H - 12), GOLD, 22, 2)
+
+    # 棋盘朱漆装裱框
+    mat = pygame.Rect(BOARD_X - 12, BOARD_Y - 12, BOARD_PX + 24, BOARD_PX + 24)
+    pygame.draw.rect(s, LACQUER_DARK, mat, border_radius=6)
+    pygame.draw.rect(s, LACQUER, mat.inflate(-6, -6), border_radius=4)
+    pygame.draw.rect(s, GOLD, mat, 2, border_radius=6)
+    pygame.draw.rect(s, GOLD_DARK, mat.inflate(-10, -10), 1, border_radius=3)
+    draw_corner_brackets(s, mat.inflate(-4, -4), GOLD_LIGHT, 20, 2)
+
+    # 起点页脚卷轴
+    foot = pygame.Rect(BOARD_X - 12, FOOT_Y + 10, BOARD_PX + 24, 34)
+    pygame.draw.rect(s, LACQUER, foot, border_radius=5)
+    pygame.draw.rect(s, GOLD_DARK, foot, 1, border_radius=5)
+    pygame.draw.line(s, blend(GOLD, LACQUER, 0.4),
+                     (foot.x + 12, foot.y + 4), (foot.right - 12, foot.y + 4), 1)
+    img = fonts["small"].render("起点 · 1707 康熙赐园", True, GOLD_LIGHT)
+    s.blit(img, (foot.right - img.get_width() - 18, foot.y + 10))
+    for k in range(7):
+        x = foot.x + 16 + k * 22
+        pygame.draw.arc(s, GOLD_DARK, (x, foot.y + 14, 18, 12), 180, 360, 1)
+
+    # 右侧面板漆框
+    pygame.draw.rect(s, LACQUER_DARK, PANEL_RECT, border_radius=8)
+    pygame.draw.rect(s, GOLD_DARK, PANEL_RECT, 1, border_radius=8)
+    draw_corner_brackets(s, PANEL_RECT, GOLD, 16, 2)
+    return s
+
+
+def build_setup_bg(fonts):
+    """模式选择：水墨远山、湖波、亭台、垂柳与朱印。"""
+    s = pygame.Surface((W, H))
+    for y in range(H):
+        t = y / max(1, H - 1)
+        pygame.draw.line(s, blend((246, 239, 220), (231, 220, 194), t),
+                         (0, y), (W, y))
+    rng = random.Random(1860)
+    wash = pygame.Surface((W, H), pygame.SRCALPHA)
+
+    # 远山三层淡墨
+    ranges = [
+        ([(0, 240), (110, 188), (215, 226), (340, 152), (460, 214),
+          (610, 138), (750, 206), (880, 164), (960, 210), (960, 520), (0, 520)],
+         (72, 88, 82, 24)),
+        ([(0, 296), (130, 236), (260, 280), (420, 214), (560, 276),
+          (700, 220), (840, 268), (960, 232), (960, 520), (0, 520)],
+         (58, 72, 68, 30)),
+        ([(0, 650), (120, 604), (270, 634), (420, 586), (600, 636),
+          (780, 590), (960, 628), (960, 720), (0, 720)],
+         (54, 66, 62, 26)),
+    ]
+    for poly, color in ranges:
+        pygame.draw.polygon(wash, color, poly)
+    # 以乘法蒙版让山脚渐隐于云雾，消除水平硬边
+    fade = pygame.Surface((W, H), pygame.SRCALPHA)
+    pygame.draw.rect(fade, (255, 255, 255, 255), (0, 0, W, 280))
+    for y in range(280, 470):
+        a = int(255 * (1 - (y - 280) / 190.0) ** 1.3)
+        pygame.draw.line(fade, (255, 255, 255, max(0, a)), (0, y), (W, y), 1)
+    wash.blit(fade, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+
+    # 湖面涟漪
+    for k in range(26):
+        y = 560 + k * 5
+        x = rng.randrange(20, 760)
+        length = rng.randrange(40, 190)
+        pygame.draw.line(wash, (92, 126, 116, rng.randrange(18, 40)),
+                         (x, y), (x + length, y), 1)
+    # 远亭剪影（右上角，飞檐翘角）
+    pav = (760, 288)
+    ink = (62, 66, 60, 78)
+    for dy, wide, rise in ((0, 54, 18), (22, 40, 13)):
+        y0 = pav[1] + dy
+        pygame.draw.polygon(wash, ink, [
+            (pav[0] - wide - 10, y0 - 4),
+            (pav[0] - wide + 4, y0 - 2),
+            (pav[0] - 24, y0 - rise),
+            (pav[0] + 24, y0 - rise),
+            (pav[0] + wide - 4, y0 - 2),
+            (pav[0] + wide + 10, y0 - 4),
+            (pav[0] + wide - 6, y0 + 3),
+            (pav[0] - wide + 6, y0 + 3)])
+    pygame.draw.rect(wash, ink, (pav[0] - 30, pav[1] + 26, 60, 18))
+    pygame.draw.rect(wash, ink, (pav[0] - 38, pav[1] + 44, 76, 5))
+    for px in (-24, -8, 8, 24):
+        pygame.draw.line(wash, ink, (pav[0] + px, pav[1] + 2),
+                         (pav[0] + px, pav[1] + 26), 2)
+
+    # 左上角垂柳
+    pygame.draw.line(wash, (70, 86, 74, 130), (0, 46), (140, 96), 3)
+    for k in range(9):
+        x0 = 16 + k * 14
+        y0 = 52 + k * 5
+        drop = 70 + (k % 4) * 28
+        pts = quad_points((x0, y0), (x0 + 16, y0 + drop * 0.6),
+                          (x0 - 4, y0 + drop), 14)
+        pygame.draw.lines(wash, (72, 104, 86, 95), False, ipt(pts), 1)
+        for t in (0.35, 0.62, 0.85):
+            p = pts[int(t * 14)]
+            pygame.draw.line(wash, (72, 104, 86, 120),
+                             ipt(p), (int(p[0] + 6), int(p[1] + 4)), 2)
+
+    # 宣纸纤维
+    for _ in range(420):
+        x, y = rng.randrange(W), rng.randrange(H)
+        pygame.draw.line(wash, (120, 100, 70, rng.randrange(4, 10)),
+                         (x, y), (x + rng.randrange(6, 26), y), 1)
+    s.blit(wash, (0, 0))
+
+    # 装裱金框
+    frame = pygame.Rect(10, 10, W - 20, H - 20)
+    pygame.draw.rect(s, GOLD_DARK, frame, 2)
+    pygame.draw.rect(s, blend(GOLD, PARCHMENT, 0.5), frame.inflate(-8, -8), 1)
+    draw_corner_brackets(s, frame, VERMILION, 26, 2)
+    return s
+
+
+def build_board(fonts):
+    """装裱宣纸棋盘：朝代底色、拱桥、墨烟、题号与特殊格印记。"""
+    s = pygame.Surface((BOARD_PX, BOARD_PX), pygame.SRCALPHA)
+    rng = random.Random(1709)
+
+    # 底层宣纸
+    s.fill((246, 239, 220))
     for n in range(1, SIZE + 1):
         i, col = cell_rc(n)
-        x = BOARD_X + col * CELL
-        y = BOARD_Y + (9 - i) * CELL
-        if n == SIZE:
-            color = CELL_GOAL
-        else:
-            color = era_of(n)[1]
+        x, y = col * CELL, (9 - i) * CELL
         rect = pygame.Rect(x, y, CELL, CELL)
-        pygame.draw.rect(surf, color, rect)
-        pygame.draw.rect(surf, GRID_LINE, rect, 1)
-        img = num_font.render(str(n), True, (90, 80, 60))
-        surf.blit(img, (x + 4, y + 3))
-        if n in QUESTIONS:
-            img = marker_font.render("？", True, (150, 105, 30))
-            surf.blit(img, img.get_rect(center=rect.center))
-            pygame.draw.rect(surf, (176, 130, 44), rect, 2)
-        elif n in LADDERS:
-            pygame.draw.circle(surf, (206, 160, 80), (x + CELL - 8, y + 8), 4)
-        elif n in SNAKES:
-            pygame.draw.circle(surf, (150, 60, 45), (x + CELL - 8, y + 8), 4)
+        color = CELL_GOAL if n == SIZE else era_of(n)[1]
+        if (i + col) % 2:
+            color = blend(color, (255, 252, 240), 0.22)
+        pygame.draw.rect(s, color, rect)
+        # 细微纸纹（不透明淡墨，避免破坏棋盘层 alpha）
+        grain_color = blend(color, (140, 124, 96), 0.14)
+        for _ in range(3):
+            gx, gy = x + rng.randrange(4, CELL - 10), y + rng.randrange(4, CELL - 4)
+            pygame.draw.line(s, grain_color,
+                             (gx, gy), (gx + rng.randrange(6, 16), gy), 1)
+        pygame.draw.rect(s, GRID_LINE, rect, 1)
+        if n > 1 and era_of(n)[0] != era_of(n - 1)[0]:
+            pygame.draw.line(s, GOLD_DARK, (x, y), (x + CELL, y), 2)
 
+    # 特殊格底纹（采用不透明混色，保持棋盘图层完整不透明）
+    for n in LADDERS:
+        i, col = cell_rc(n)
+        tint = blend(era_of(n)[1], (226, 188, 120), 0.30)
+        pygame.draw.rect(s, tint,
+                         (col * CELL + 1, (9 - i) * CELL + 1, CELL - 2, CELL - 2))
+    for n in SNAKES:
+        i, col = cell_rc(n)
+        tint = blend(era_of(n)[1], (150, 78, 62), 0.25)
+        pygame.draw.rect(s, tint,
+                         (col * CELL + 1, (9 - i) * CELL + 1, CELL - 2, CELL - 2))
+    for n in QUESTIONS:
+        i, col = cell_rc(n)
+        tint = blend(era_of(n)[1], (214, 174, 96), 0.26)
+        pygame.draw.rect(s, tint,
+                         (col * CELL + 1, (9 - i) * CELL + 1, CELL - 2, CELL - 2))
+
+    # 路径层（先画路径，题号压在上面更清晰）
+    paths = pygame.Surface((BOARD_PX, BOARD_PX), pygame.SRCALPHA)
     for a, b in LADDERS.items():
-        draw_bridge(surf, cell_center(a), cell_center(b))
+        draw_bridge(paths, (cell_center(a)[0] - BOARD_X, cell_center(a)[1] - BOARD_Y),
+                    (cell_center(b)[0] - BOARD_X, cell_center(b)[1] - BOARD_Y))
     for a, b in SNAKES.items():
-        draw_ruin(surf, cell_center(a), cell_center(b))
+        draw_ruin(paths, (cell_center(a)[0] - BOARD_X, cell_center(a)[1] - BOARD_Y),
+                  (cell_center(b)[0] - BOARD_X, cell_center(b)[1] - BOARD_Y))
+    s.blit(paths, (0, 0))
 
-    pygame.draw.rect(surf, FRAME,
-                     (BOARD_X - 4, BOARD_Y - 4, BOARD_PX + 8, BOARD_PX + 8), 4)
+    # 题号与格内纹章
+    for n in range(1, SIZE + 1):
+        i, col = cell_rc(n)
+        x, y = col * CELL, (9 - i) * CELL
+        rect = pygame.Rect(x, y, CELL, CELL)
+        num_color = (118, 76, 32) if n == SIZE else (104, 92, 70)
+        img = fonts["cell"].render(str(n), True, num_color)
+        s.blit(img, (x + 4, y + 3))
+        if n in QUESTIONS:
+            pygame.draw.circle(s, (250, 241, 216), rect.center, 16)
+            pygame.draw.circle(s, GOLD, rect.center, 16, 2)
+            pygame.draw.circle(s, GOLD_DARK, rect.center, 13, 1)
+            img = fonts["marker"].render("？", True, VERMILION)
+            s.blit(img, img.get_rect(center=rect.center))
+        elif n in LADDERS:
+            draw_lotus_marker(s, (x + CELL - 11, y + 11), GOLD, VERMILION)
+        elif n in SNAKES:
+            draw_ember_marker(s, (x + CELL - 11, y + 11))
+
+    # 终点御印
+    gc = (cell_center(SIZE)[0] - BOARD_X, cell_center(SIZE)[1] - BOARD_Y)
+    pygame.draw.circle(s, (252, 236, 190), gc, 22)
+    pygame.draw.circle(s, VERMILION, gc, 21, 2)
+    pygame.draw.circle(s, GOLD_DARK, gc, 17, 1)
+    img = fonts["seal"].render("今", True, VERMILION)
+    s.blit(img, img.get_rect(center=gc))
+    draw_corner_brackets(s, pygame.Rect(0, 0, BOARD_PX, BOARD_PX), GOLD_DARK, 14, 2)
+    return s
+
+
+def draw_lotus_marker(surf, center, outer, inner):
+    x, y = center
+    for dx, dy in ((-4, 0), (4, 0), (0, -4), (0, 4)):
+        pygame.draw.circle(surf, outer, (x + dx, y + dy), 4)
+    pygame.draw.circle(surf, inner, (x, y), 3)
+
+
+def draw_ember_marker(surf, center):
+    x, y = center
+    pygame.draw.circle(surf, ASH_DARK, (x, y), 6)
+    pygame.draw.circle(surf, ASH_LIGHT, (x, y), 4)
+    pygame.draw.circle(surf, (236, 168, 92), (x - 1, y - 1), 2)
 
 
 def draw_bridge(surf, p1, p2):
-    """虹桥：连接佳话事件的朱红金桥（原梯子画法）。"""
+    """虹桥：带拱度与栏杆的朱漆金栏石拱桥。"""
     x1, y1 = p1
     x2, y2 = p2
     dx, dy = x2 - x1, y2 - y1
     dist = max(1.0, math.hypot(dx, dy))
     px, py = -dy / dist, dx / dist
-    off = 7.0
-    pygame.draw.line(surf, BRIDGE_DARK,
-                     ipt((x1 + px * off, y1 + py * off)),
-                     ipt((x2 + px * off, y2 + py * off)), 4)
-    pygame.draw.line(surf, BRIDGE_DARK,
-                     ipt((x1 - px * off, y1 - py * off)),
-                     ipt((x2 - px * off, y2 - py * off)), 4)
-    rungs = max(3, int(dist / 26))
-    for k in range(1, rungs):
-        t = k / rungs
-        cx, cy = x1 + dx * t, y1 + dy * t
-        pygame.draw.line(surf, BRIDGE_LIGHT,
-                         ipt((cx + px * off, cy + py * off)),
-                         ipt((cx - px * off, cy - py * off)), 3)
+    if py > 0:
+        px, py = -px, -py
+    arch = min(26.0, dist * 0.10)
+    ctrl = ((x1 + x2) / 2 + px * arch, (y1 + y2) / 2 + py * arch)
+    steps = max(16, int(dist / 5))
+    pts = quad_points(p1, ctrl, p2, steps)
+    ipts = [ipt(p) for p in pts]
+
+    # 投影
+    shadow = [(x + 2, y + 3) for x, y in ipts]
+    pygame.draw.lines(surf, (*ASH_DARK, 55), False, shadow, 12)
+    # 桥身：朱红底 + 金边桥面
+    pygame.draw.lines(surf, (*BRIDGE_DARK, 235), False, ipts, 10)
+    pygame.draw.lines(surf, (*BRIDGE_LIGHT, 230), False, ipts, 4)
+    # 两侧栏杆
+    for off in (-7.0, 7.0):
+        rail = [(x + px * off, y + py * off) for x, y in pts]
+        pygame.draw.lines(surf, (*GOLD_DARK, 235), False, ipt(rail), 3)
+        pygame.draw.lines(surf, (*GOLD_LIGHT, 235), False, ipt(rail), 1)
+    # 望柱与柱头
+    posts = max(3, int(dist / 34))
+    for k in range(posts + 1):
+        t = k / posts
+        u = 1 - t
+        cx = u * u * x1 + 2 * u * t * ctrl[0] + t * t * x2
+        cy = u * u * y1 + 2 * u * t * ctrl[1] + t * t * y2
+        for off in (-7.0, 7.0):
+            ex, ey = int(cx + px * off), int(cy + py * off)
+            pygame.draw.circle(surf, (*GOLD_LIGHT, 245), (ex, ey), 2)
+    # 桥头莲座
+    for end in (p1, p2):
+        pygame.draw.circle(surf, (*GOLD_DARK, 245), ipt(end), 7)
+        pygame.draw.circle(surf, (*GOLD_LIGHT, 245), ipt(end), 5)
+        pygame.draw.circle(surf, (*VERMILION, 245), ipt(end), 2)
 
 
 def draw_ruin(surf, head, tail):
-    """劫难：飘向过去的暗红烟缕（原蛇画法）。"""
+    """劫难：一缕飘向过去的松烟与余烬，尾端为残垣断石。"""
     x1, y1 = head
     x2, y2 = tail
     dx, dy = x2 - x1, y2 - y1
     dist = max(1.0, math.hypot(dx, dy))
     px, py = -dy / dist, dx / dist
-    waves = max(1.0, dist / 90.0)
-    amp = min(12.0, dist * 0.12)
-    steps = max(8, int(dist / 6))
-    pts = []
-    for k in range(steps + 1):
-        t = k / steps
-        w = math.sin(t * math.pi * 2 * waves) * amp * math.sin(t * math.pi)
-        pts.append(ipt((x1 + dx * t + px * w, y1 + dy * t + py * w)))
-    pygame.draw.lines(surf, ASH_DARK, False, pts, 9)
-    pygame.draw.lines(surf, ASH_LIGHT, False, pts, 5)
-    pygame.draw.circle(surf, ASH_DARK, (int(x1), int(y1)), 10)
-    pygame.draw.circle(surf, ASH_LIGHT, (int(x1), int(y1)), 7)
-    pygame.draw.circle(surf, (255, 255, 255),
-                       (int(x1 - dx / dist * 3 + px * 4),
-                        int(y1 - dy / dist * 3 + py * 4)), 2)
-    pygame.draw.circle(surf, (240, 140, 50),
-                       (int(x1 + px * 9), int(y1 + py * 9)), 3)
+    if py > 0:
+        px, py = -px, -py
+    bend = min(20.0, dist * 0.08)
+    ctrl = ((x1 + x2) / 2 + px * bend, (y1 + y2) / 2 + py * bend)
+    steps = max(16, int(dist / 5))
+    pts = quad_points(head, ctrl, tail, steps)
+    ipts = [ipt(p) for p in pts]
 
-
-def draw_footer(surf, small_font):
-    pygame.draw.rect(surf, (30, 34, 40),
-                     (BOARD_X - 4, FOOT_Y, BOARD_PX + 8, H - FOOT_Y - 8),
-                     border_radius=6)
-    surf.blit(small_font.render("起点 · 1707 康熙赐园", True, TEXT_DIM),
-              (BOARD_X + BOARD_PX - 170, FOOT_Y + 16))
+    pygame.draw.lines(surf, (*ASH_DARK, 165), False, [(x + 2, y + 2) for x, y in ipts], 11)
+    pygame.draw.lines(surf, (*ASH_DARK, 215), False, ipts, 8)
+    pygame.draw.lines(surf, (*ASH_LIGHT, 215), False, ipts, 4)
+    pygame.draw.lines(surf, (226, 168, 118, 170), False, ipts, 1)
+    # 余烬星点
+    for k in (0.22, 0.44, 0.68, 0.86):
+        p = pts[int(k * steps)]
+        pygame.draw.circle(surf, (232, 146, 72, 190), ipt(p), 2)
+    # 起点残垣石堆
+    pygame.draw.circle(surf, (*ASH_DARK, 235), ipt(head), 10)
+    pygame.draw.rect(surf, (*(150, 140, 128), 220),
+                     (int(x1 - 8), int(y1 - 7), 9, 7), border_radius=1)
+    pygame.draw.rect(surf, (*(124, 112, 102), 220),
+                     (int(x1 + 1), int(y1 - 3), 8, 8), border_radius=1)
+    pygame.draw.circle(surf, (236, 124, 62, 245), (int(x1 + px * 6), int(y1 + py * 6)), 3)
+    # 指向退却方向的箭镞
+    ang = math.atan2(dy, dx)
+    for side in (-0.55, 0.55):
+        ax = tail[0] + math.cos(ang + math.pi + side) * 10
+        ay = tail[1] + math.sin(ang + math.pi + side) * 10
+        pygame.draw.line(surf, (*ASH_LIGHT, 210), ipt(tail), ipt((ax, ay)), 2)
 
 
 # ---------------------------------------------------------------- 绘制：棋子 / 骰子
@@ -402,23 +748,43 @@ def token_points(players):
 
 
 def draw_token(surf, player, pt, marker_font):
+    """玉质棋子：投影 + 鎏金包边 + 高光 + 字母徽记。"""
     x, y = ipt(pt)
-    pygame.draw.circle(surf, TOKEN_EDGE, (x + 1, y + 2), 14)
-    pygame.draw.circle(surf, player.color, (x, y), 13)
-    pygame.draw.circle(surf, (255, 255, 255), (x, y), 13, 2)
-    img = marker_font.render(player.marker, True, (255, 255, 255))
-    surf.blit(img, img.get_rect(center=(x, y)))
+    pygame.draw.ellipse(surf, (44, 34, 26, 90),
+                        (x - 14, y - 9, 28, 24))
+    pygame.draw.circle(surf, GOLD_DARK, (x, y), 15)
+    pygame.draw.circle(surf, GOLD_LIGHT, (x, y), 14)
+    pygame.draw.circle(surf, blend(player.color, (20, 20, 20), 0.18), (x, y), 12)
+    pygame.draw.circle(surf, player.color, (x, y), 11)
+    pygame.draw.circle(surf, blend(player.color, (255, 250, 235), 0.35),
+                       (x - 3, y - 3), 6)
+    pygame.draw.arc(surf, (255, 250, 235), (x - 10, y - 10, 20, 20),
+                    195, 275, 2)
+    img = marker_font.render(player.marker, True, (255, 250, 240))
+    surf.blit(img, img.get_rect(center=(x, y + 1)))
 
 
-def draw_die(surf, rect, value):
-    pygame.draw.rect(surf, (255, 255, 255), rect, border_radius=12)
-    pygame.draw.rect(surf, (120, 120, 120), rect, 2, border_radius=12)
+def draw_die(surf, rect, value, rolling=False):
+    """象牙骰：一至四点为朱砂红（中式骰子传统），其余为松烟墨点。"""
+    shadow = pygame.Surface((rect.w + 6, rect.h + 6), pygame.SRCALPHA)
+    pygame.draw.rect(shadow, (20, 16, 12, 75),
+                     (2, 2, rect.w, rect.h), border_radius=12)
+    surf.blit(shadow, (rect.x, rect.y))
+    pygame.draw.rect(surf, (250, 243, 224), rect, border_radius=12)
+    pygame.draw.rect(surf, GOLD_DARK, rect, 2, border_radius=12)
+    pygame.draw.rect(surf, (255, 252, 240), rect.inflate(-8, -8), 1, border_radius=9)
+    if rolling:
+        pygame.draw.rect(surf, (255, 238, 200), rect.inflate(-6, -6), 2, border_radius=9)
     cx, cy = rect.center
-    r = int(rect.width * 0.09)
+    r = int(rect.width * 0.088)
     off = rect.width * 0.22
+    pip_color = VERMILION if value in (1, 4) else (52, 46, 40)
     for gx, gy in PIP_MAP[value]:
-        pygame.draw.circle(surf, (40, 40, 40),
-                           (int(cx + gx * off), int(cy + gy * off)), r)
+        center = (int(cx + gx * off), int(cy + gy * off))
+        radius = r + 1 if value == 1 else r
+        pygame.draw.circle(surf, blend(pip_color, (255, 255, 255), 0.45),
+                           (center[0] + 1, center[1] + 1), radius)
+        pygame.draw.circle(surf, pip_color, center, radius)
 
 
 # ---------------------------------------------------------------- 游戏对象
@@ -696,33 +1062,82 @@ class Game:
 
 # ---------------------------------------------------------------- 绘制：面板
 
-def draw_panel(surf, game, fonts):
-    pygame.draw.rect(surf, PANEL_BG,
-                     (PANEL_X - 12, 14, W - (PANEL_X - 12) - 14, H - 28),
-                     border_radius=10)
-    x = PANEL_X
+def build_panel_base(fonts):
+    """右侧御笺面板静态图层：纸纹、题头、印章、图例、分隔与提示。"""
+    s = pygame.Surface((PANEL_RECT.w, PANEL_RECT.h))
+    for y in range(PANEL_RECT.h):
+        t = y / max(1, PANEL_RECT.h - 1)
+        pygame.draw.line(s, blend(PARCHMENT, PARCHMENT_DEEP, t * 0.55),
+                         (0, y), (PANEL_RECT.w, y))
+    rng = random.Random(1725)
+    grain = blend(PARCHMENT, (140, 120, 88), 0.10)
+    for _ in range(120):
+        x, y = rng.randrange(PANEL_RECT.w), rng.randrange(PANEL_RECT.h)
+        pygame.draw.line(s, grain, (x, y),
+                         (x + rng.randrange(5, 16), y), 1)
+    pygame.draw.rect(s, GOLD, (0, 0, PANEL_RECT.w, PANEL_RECT.h), 2, border_radius=8)
+    pygame.draw.rect(s, blend(GOLD, PARCHMENT, 0.4),
+                     (5, 5, PANEL_RECT.w - 10, PANEL_RECT.h - 10), 1, border_radius=6)
+    draw_corner_brackets(s, pygame.Rect(3, 3, PANEL_RECT.w - 6, PANEL_RECT.h - 6),
+                         VERMILION, 12, 2)
 
-    surf.blit(fonts["title"].render("圆明园·时光之旅", True, TEXT_GOLD), (x, 28))
-    surf.blit(fonts["small"].render("Yuanmingyuan Time Journey", True, TEXT_DIM),
-              (x, 66))
+    s.blit(fonts["title"].render("圆明园·时光之旅", True, VERMILION), (16, 12))
+    draw_seal(s, pygame.Rect(232, 14, 26, 26), "御苑", fonts["seal"])
+    s.blit(fonts["small"].render("YUANMINGYUAN · TIME JOURNEY", True, TEXT_DIM),
+           (16, 48))
+    draw_divider(s, 16, PANEL_RECT.w - 16, 74, GOLD)
+
+    # 时代图例
+    s.blit(fonts["small"].render("— 时代色带 —", True, TEXT_DIM), (16, 350))
+    for i, (lo, hi, name, color) in enumerate(ERAS):
+        cx = 16 + (i % 3) * 82
+        cy = 368 + (i // 3) * 20
+        pygame.draw.rect(s, color, (cx, cy + 1, 12, 12), border_radius=2)
+        pygame.draw.rect(s, GOLD_DARK, (cx, cy + 1, 12, 12), 1, border_radius=2)
+        s.blit(fonts["small"].render(name, True, TEXT_DIM), (cx + 16, cy - 1))
+
+    # 符号图例
+    pygame.draw.circle(s, GOLD, (22, 412), 5)
+    pygame.draw.circle(s, VERMILION, (22, 412), 2)
+    s.blit(fonts["small"].render("虹桥↑", True, TEXT_GOLD), (32, 405))
+    pygame.draw.circle(s, ASH_LIGHT, (96, 412), 5)
+    s.blit(fonts["small"].render("劫难↓", True, VERMILION), (106, 405))
+    pygame.draw.circle(s, PARCHMENT, (174, 412), 6)
+    pygame.draw.circle(s, GOLD, (174, 412), 6, 1)
+    s.blit(fonts["small"].render("？答题", True, TEXT_GOLD), (184, 405))
+
+    draw_divider(s, 16, PANEL_RECT.w - 16, 428, GOLD)
+    s.blit(fonts["small"].render("— 玩家 —", True, TEXT_DIM), (16, 436))
+    draw_divider(s, 16, PANEL_RECT.w - 16, 584, GOLD)
+    s.blit(fonts["small"].render("— 战况 —", True, TEXT_DIM), (16, 590))
+    s.blit(fonts["small"].render("空格=掷骰子  R=重开  ESC=退出", True, TEXT_DIM),
+           (16, 676))
+    return s
+
+
+def draw_panel(surf, game, fonts):
+    surf.blit(ART["panel"], (PANEL_RECT.x, PANEL_RECT.y))
+    x = CONTENT_X
+    cur = game.cur()
+
     surf.blit(fonts["small"].render(
         f"第 {game.round} 轮 · 答对 {game.correct}/{game.answered}", True, TEXT_DIM),
-        (x, 88))
+        (x, 96))
 
-    cur = game.cur()
-    pygame.draw.circle(surf, cur.color, (x + 10, 119), 9)
+    banner = pygame.Rect(x, 112, 248, 36)
+    pygame.draw.rect(surf, LACQUER, banner, border_radius=6)
+    pygame.draw.rect(surf, GOLD_DARK, banner, 1, border_radius=6)
+    pygame.draw.circle(surf, GOLD_LIGHT, (x + 18, banner.centery), 8)
+    pygame.draw.circle(surf, cur.color, (x + 18, banner.centery), 6)
     tag = "（机器人）" if cur.bot else ""
-    surf.blit(fonts["normal"].render(f"轮到 {cur.name}{tag}", True, TEXT),
-              (x + 28, 110))
+    name_txt = fit_text(f"轮到 {cur.name}{tag}", fonts["normal"], 202)
+    surf.blit(fonts["normal"].render(name_txt, True, PARCHMENT),
+              (x + 34, banner.y + 9))
 
-    if cur.pos > 0:
-        era_name, _ = era_of(cur.pos)
-    else:
-        era_name = "赐园起点"
-    surf.blit(fonts["normal"].render(f"时代：{era_name}", True, TEXT_GOLD),
-              (x, 136))
+    era_name = era_of(cur.pos)[0] if cur.pos > 0 else "赐园起点"
+    surf.blit(fonts["small"].render(f"时代：{era_name}", True, TEXT_GOLD), (x, 154))
 
-    draw_die(surf, DICE_RECT, game.dice_face)
+    draw_die(surf, DICE_RECT, game.dice_face, rolling=(game.state == "rolling"))
 
     if game.state == "idle":
         label = "机器人思考中…" if cur.bot else "掷骰子（空格）"
@@ -735,111 +1150,171 @@ def draw_panel(surf, game, fonts):
     else:
         label = "比赛结束"
     can_roll = game.state == "idle" and not cur.bot
-    pygame.draw.rect(surf, BUTTON if can_roll else BUTTON_OFF,
-                     ROLL_BUTTON_RECT, border_radius=8)
-    img = fonts["normal"].render(label, True, (255, 255, 255))
+    hover = can_roll and ROLL_BUTTON_RECT.collidepoint(pygame.mouse.get_pos())
+    btn_color = BUTTON_HOVER if hover else (BUTTON if can_roll else BUTTON_OFF)
+    pygame.draw.rect(surf, blend(btn_color, LACQUER_DARK, 0.35),
+                     ROLL_BUTTON_RECT.move(0, 3), border_radius=7)
+    pygame.draw.rect(surf, btn_color, ROLL_BUTTON_RECT, border_radius=7)
+    pygame.draw.rect(surf, GOLD_LIGHT if can_roll else GOLD_DARK,
+                     ROLL_BUTTON_RECT, 1, border_radius=7)
+    pygame.draw.line(surf, blend(btn_color, (255, 255, 255), 0.28),
+                     (ROLL_BUTTON_RECT.x + 8, ROLL_BUTTON_RECT.y + 3),
+                     (ROLL_BUTTON_RECT.right - 8, ROLL_BUTTON_RECT.y + 3), 1)
+    img = fonts["normal"].render(label, True, (252, 244, 226) if can_roll
+                                 else (236, 230, 216))
     surf.blit(img, img.get_rect(center=ROLL_BUTTON_RECT.center))
 
-    y = 314
-    for seg in wrap_text(game.msg, 13)[:2]:
-        surf.blit(fonts["normal"].render(seg, True, TEXT_GOLD), (x, y))
-        y += 20
+    msg_rect = pygame.Rect(x, 306, 248, 50)
+    pygame.draw.rect(surf, PARCHMENT_ALT, msg_rect, border_radius=5)
+    pygame.draw.rect(surf, blend(GOLD, PARCHMENT, 0.35), msg_rect, 1, border_radius=5)
+    for k, seg in enumerate(wrap_text_px(game.msg, fonts["small"], 232)[:2]):
+        surf.blit(fonts["small"].render(seg, True, VERMILION), (x + 8, 314 + k * 19))
 
-    for i, (lo, hi, name, color) in enumerate(ERAS):
-        cx = x + (i % 3) * 84
-        cy = 362 + (i // 3) * 20
-        pygame.draw.circle(surf, color, (cx + 6, cy + 8), 6)
-        surf.blit(fonts["small"].render(name, True, TEXT_DIM), (cx + 17, cy))
-
-    surf.blit(fonts["small"].render("虹桥↑", True, BRIDGE_LIGHT), (x, 402))
-    surf.blit(fonts["small"].render("劫难↓", True, (190, 90, 70)), (x + 62, 402))
-    surf.blit(fonts["small"].render("？答题", True, TEXT_GOLD), (x + 124, 402))
-
-    y = 424
-    surf.blit(fonts["small"].render("—— 玩家 ——", True, TEXT_DIM), (x, y))
-    y += 22
+    y = 470
     for p in game.players:
-        pygame.draw.circle(surf, p.color, (x + 9, y + 9), 8)
-        surf.blit(fonts["normal"].render(
-            f"{p.marker} {p.name}  第{p.pos}格", True, TEXT), (x + 24, y))
-        y += 24
+        row = pygame.Rect(x, y, 248, 28)
+        pygame.draw.rect(surf, blend(PARCHMENT_ALT, PARCHMENT, 0.45),
+                         row, border_radius=4)
+        pygame.draw.rect(surf, blend(GOLD, PARCHMENT, 0.6),
+                         row, 1, border_radius=4)
+        pygame.draw.circle(surf, GOLD_DARK, (x + 13, y + 13), 7)
+        pygame.draw.circle(surf, p.color, (x + 13, y + 13), 6)
+        surf.blit(fonts["small"].render(fit_text(f"{p.marker} {p.name}",
+                                                 fonts["small"], 74), True, INK),
+                  (x + 25, y + 7))
+        surf.blit(fonts["small"].render(f"第{p.pos}格", True, TEXT_DIM),
+                  (x + 106, y + 7))
+        bar = pygame.Rect(x + 166, y + 12, 72, 5)
+        pygame.draw.rect(surf, PARCHMENT_DEEP, bar, border_radius=2)
+        w = max(2, int(bar.width * p.pos / SIZE))
+        pygame.draw.rect(surf, p.color, (bar.x, bar.y, w, bar.height),
+                         border_radius=2)
+        y += 30
 
-    y = 546
-    surf.blit(fonts["small"].render("—— 战况 ——", True, TEXT_DIM), (x, y))
-    y += 22
+    y = 624
     shown = 0
     for line in reversed(game.log):
-        for seg in wrap_text(line, 17):
-            surf.blit(fonts["small"].render(seg, True, TEXT), (x, y))
-            y += 19
-            shown += 1
-            if shown >= 6:
-                break
-        if shown >= 6:
+        seg = fit_text(line, fonts["small"], 226)
+        pygame.draw.circle(surf, GOLD_DARK, (x + 4, y + 6), 2)
+        surf.blit(fonts["small"].render(seg, True, TEXT_DIM), (x + 12, y))
+        y += 16
+        shown += 1
+        if shown >= 3:
             break
 
-    surf.blit(fonts["small"].render("空格=掷骰子  R=重开  ESC=退出", True, TEXT_DIM),
-              (x, H - 30))
+
+# ---------------------------------------------------------------- 绘制：卷轴弹窗
+
+def draw_scroll_base(surf, rect, title, fonts, seal_text):
+    """御苑卷轴：暗场、木轴、宣纸、金线与朱印题头。"""
+    overlay = pygame.Surface((W, H), pygame.SRCALPHA)
+    overlay.fill((18, 15, 12, 180))
+    surf.blit(overlay, (0, 0))
+    sh = pygame.Surface((rect.w + 14, rect.h + 14), pygame.SRCALPHA)
+    pygame.draw.rect(sh, (0, 0, 0, 90), (7, 9, rect.w, rect.h), border_radius=6)
+    surf.blit(sh, (rect.x - 3, rect.y - 3))
+
+    for ry in (rect.y - 9, rect.bottom - 5):
+        pygame.draw.rect(surf, LACQUER_DARK,
+                         (rect.x - 16, ry, rect.w + 32, 14), border_radius=5)
+        pygame.draw.rect(surf, GOLD_DARK,
+                         (rect.x - 16, ry, rect.w + 32, 14), 1, border_radius=5)
+        for ex in (rect.x - 22, rect.right + 8):
+            pygame.draw.rect(surf, GOLD, (ex, ry - 2, 8, 18), border_radius=3)
+            pygame.draw.rect(surf, GOLD_DARK, (ex, ry - 2, 8, 18), 1, border_radius=3)
+
+    pygame.draw.rect(surf, CARD_BG, rect, border_radius=6)
+    pygame.draw.rect(surf, CARD_BORDER, rect, 2, border_radius=6)
+    pygame.draw.rect(surf, GOLD, rect.inflate(-9, -9), 1, border_radius=4)
+    draw_corner_brackets(surf, rect.inflate(-6, -6), VERMILION, 14, 2)
+    surf.blit(fonts["big"].render(title, True, CARD_TITLE),
+              (rect.x + 26, rect.y + 18))
+    draw_seal(surf, pygame.Rect(rect.right - 54, rect.y + 16, 28, 28),
+              seal_text, fonts["seal"])
+    draw_divider(surf, rect.x + 26, rect.right - 26, rect.y + 58, GOLD)
 
 
 def draw_card(surf, fonts, title, body):
-    overlay = pygame.Surface((W, H), pygame.SRCALPHA)
-    overlay.fill((0, 0, 0, 160))
-    surf.blit(overlay, (0, 0))
     rect = CARD_RECT
-    pygame.draw.rect(surf, CARD_BG, rect, border_radius=12)
-    pygame.draw.rect(surf, CARD_BORDER, rect, 3, border_radius=12)
-    surf.blit(fonts["big"].render(title, True, CARD_TITLE),
-              (rect.x + 24, rect.y + 20))
-    y = rect.y + 68
-    for seg in wrap_text(body, 26)[:6]:
-        surf.blit(fonts["normal"].render(seg, True, CARD_TEXT), (rect.x + 24, y))
-        y += 24
+    draw_scroll_base(surf, rect, title, fonts, "史")
+    draw_lotus_watermark(surf, rect.right - 76, rect.bottom - 58, 0.9)
+    y = rect.y + 76
+    for seg in wrap_text_px(body, fonts["normal"], rect.w - 56)[:6]:
+        surf.blit(fonts["normal"].render(seg, True, CARD_TEXT),
+                  (rect.x + 28, y))
+        y += 27
     hint = fonts["small"].render("空格 / 点击 继续", True, CARD_DIM)
-    surf.blit(hint, (rect.right - hint.get_width() - 24, rect.bottom - 34))
+    pill = pygame.Rect(rect.right - hint.get_width() - 42, rect.bottom - 48,
+                       hint.get_width() + 20, 26)
+    pygame.draw.rect(surf, PARCHMENT_DEEP, pill, border_radius=13)
+    pygame.draw.rect(surf, blend(GOLD, PARCHMENT, 0.4), pill, 1, border_radius=13)
+    surf.blit(hint, (pill.x + 10, pill.y + 6))
 
 
 def draw_quiz(surf, game, fonts):
-    overlay = pygame.Surface((W, H), pygame.SRCALPHA)
-    overlay.fill((0, 0, 0, 160))
-    surf.blit(overlay, (0, 0))
     rect = QUIZ_RECT
-    pygame.draw.rect(surf, CARD_BG, rect, border_radius=12)
-    pygame.draw.rect(surf, CARD_BORDER, rect, 3, border_radius=12)
-    surf.blit(fonts["big"].render("知识问答", True, CARD_TITLE),
-              (rect.x + 24, rect.y + 18))
-    y = rect.y + 64
-    for seg in wrap_text(game.quiz[0], 26)[:2]:
-        surf.blit(fonts["normal"].render(seg, True, (60, 50, 40)), (rect.x + 24, y))
+    draw_scroll_base(surf, rect, "知识问答", fonts, "问")
+    y = rect.y + 72
+    for seg in wrap_text_px(game.quiz[0], fonts["normal"], rect.w - 56)[:2]:
+        surf.blit(fonts["normal"].render(seg, True, CARD_TEXT),
+                  (rect.x + 28, y))
         y += 26
     mouse = pygame.mouse.get_pos()
     for i, (opt, opt_rect) in enumerate(zip(game.quiz[1], QUIZ_OPTION_RECTS)):
         hover = opt_rect.collidepoint(mouse)
-        pygame.draw.rect(surf, (226, 214, 190) if hover else (240, 234, 220),
-                         opt_rect, border_radius=8)
-        pygame.draw.rect(surf, CARD_BORDER if hover else (200, 190, 170),
-                         opt_rect, 2, border_radius=8)
-        surf.blit(fonts["normal"].render(f"{'ABCD'[i]}. {opt}", True, CARD_TEXT),
-                  (opt_rect.x + 16, opt_rect.y + 12))
+        pygame.draw.rect(surf, blend(PARCHMENT_DEEP, LACQUER_DARK, 0.2),
+                         opt_rect.move(0, 2), border_radius=6)
+        pygame.draw.rect(surf, (238, 225, 198) if hover else PARCHMENT_ALT,
+                         opt_rect, border_radius=6)
+        pygame.draw.rect(surf, VERMILION if hover else blend(GOLD, PARCHMENT, 0.25),
+                         opt_rect, 2 if hover else 1, border_radius=6)
+        badge = pygame.Rect(opt_rect.x + 10, opt_rect.y + 7, 30, 30)
+        pygame.draw.circle(surf, VERMILION if hover else GOLD_DARK,
+                           badge.center, 14)
+        bimg = fonts["small"].render("ABCD"[i], True, (252, 244, 226))
+        surf.blit(bimg, bimg.get_rect(center=badge.center))
+        surf.blit(fonts["normal"].render(opt, True, CARD_TEXT),
+                  (opt_rect.x + 52, opt_rect.y + 11))
     hint = fonts["small"].render("按 1~4（或 A~D）或点击选项作答", True, CARD_DIM)
-    surf.blit(hint, (rect.x + 24, rect.bottom - 28))
+    surf.blit(hint, (rect.x + 28, rect.bottom - 30))
 
 
 def draw_gameover(surf, game, fonts):
     overlay = pygame.Surface((W, H), pygame.SRCALPHA)
-    overlay.fill((0, 0, 0, 150))
+    overlay.fill((16, 13, 11, 185))
     surf.blit(overlay, (0, 0))
+    rect = pygame.Rect(W // 2 - 260, H // 2 - 170, 520, 340)
+    rays = pygame.Surface((W, H), pygame.SRCALPHA)
+    cx, cy = rect.center
+    for k in range(24):
+        a = k * math.pi / 12
+        p1 = (cx + math.cos(a) * 165, cy + math.sin(a) * 165)
+        p2 = (cx + math.cos(a) * 360, cy + math.sin(a) * 360)
+        pygame.draw.line(rays, (232, 196, 120, 22), ipt(p1), ipt(p2), 6)
+    surf.blit(rays, (0, 0))
+    pygame.draw.rect(surf, blend(LACQUER_DARK, BG, 0.4),
+                     rect.move(6, 8), border_radius=8)
+    pygame.draw.rect(surf, LACQUER_DARK, rect, border_radius=8)
+    pygame.draw.rect(surf, LACQUER, rect.inflate(-8, -8), border_radius=6)
+    pygame.draw.rect(surf, GOLD, rect, 2, border_radius=8)
+    pygame.draw.rect(surf, GOLD_DARK, rect.inflate(-14, -14), 1, border_radius=5)
+    draw_corner_brackets(surf, rect.inflate(-6, -6), GOLD_LIGHT, 24, 2)
+
     winner = game.players[game.winner]
-    img = fonts["huge"].render("抵达今日圆明园！", True, TEXT_GOLD)
-    surf.blit(img, img.get_rect(center=(W // 2, H // 2 - 70)))
-    img = fonts["big"].render(f"胜者：{winner.name}", True, TEXT)
-    surf.blit(img, img.get_rect(center=(W // 2, H // 2)))
+    img = fonts["huge"].render("抵达今日圆明园！", True, GOLD_LIGHT)
+    surf.blit(img, img.get_rect(center=(W // 2, rect.y + 78)))
+    draw_divider(surf, rect.x + 60, rect.right - 60, rect.y + 126, GOLD)
+    draw_seal(surf, pygame.Rect(W // 2 - 110, rect.y + 148, 30, 30),
+              "胜", fonts["seal"])
+    img = fonts["big"].render(f"胜者：{winner.name}", True, PARCHMENT)
+    surf.blit(img, img.get_rect(center=(W // 2 + 18, rect.y + 164)))
     img = fonts["normal"].render(
         f"答对 {game.correct}/{game.answered} 题 · 触发事件 {game.event_count} 次",
-        True, TEXT_GOLD)
-    surf.blit(img, img.get_rect(center=(W // 2, H // 2 + 50)))
-    img = fonts["normal"].render("按 R 再来一局，按 ESC 退出", True, TEXT_DIM)
-    surf.blit(img, img.get_rect(center=(W // 2, H // 2 + 100)))
+        True, GOLD_LIGHT)
+    surf.blit(img, img.get_rect(center=(W // 2, rect.y + 228)))
+    img = fonts["small"].render("铭记历史，守护文明  ·  按 R 再来一局，按 ESC 退出",
+                                True, blend(PARCHMENT, LACQUER, 0.25))
+    surf.blit(img, img.get_rect(center=(W // 2, rect.y + 286)))
 
 
 def mover_point(game):
@@ -855,9 +1330,9 @@ def mover_point(game):
 
 
 def render_frame(surf, game, fonts):
-    surf.fill(BG)
-    draw_footer(surf, fonts["small"])   # 先画页脚，棋盘边框压在其上更整齐
-    draw_board(surf, fonts["cell"], fonts["marker"])
+    ensure_art(fonts)
+    surf.blit(ART["bg"], (0, 0))
+    surf.blit(ART["board"], (BOARD_X, BOARD_Y))
     pts = token_points(game.players)
     mover = None
     if game.state in ("moving", "transport"):
@@ -865,6 +1340,12 @@ def render_frame(surf, game, fonts):
         if mp is not None:
             mover = game.turn
             pts[mover] = mp
+    # 当前行动棋子柔和金环提示
+    if game.state == "idle":
+        pulse = 0.5 + 0.5 * math.sin(pygame.time.get_ticks() / 320.0)
+        ring = blend(GOLD, GOLD_LIGHT, pulse)
+        cx, cy = ipt(pts[game.turn])
+        pygame.draw.circle(surf, ring, (cx, cy), 18 + int(pulse * 2), 1)
     for idx, p in enumerate(game.players):
         if idx != mover:
             draw_token(surf, p, pts[idx], fonts["marker"])
@@ -913,6 +1394,7 @@ def make_roster(key):
 
 def run_setup(surf, fonts):
     """模式选择界面，返回选中的玩家名单。"""
+    ensure_art(fonts)
     clock = pygame.time.Clock()
     rows = []
     for i, (key, name, desc) in enumerate(MODES):
@@ -935,12 +1417,27 @@ def run_setup(surf, fonts):
                         return make_roster(key)
 
         mouse = pygame.mouse.get_pos()
-        surf.fill(BG)
-        img = fonts["huge"].render("圆明园 · 时光之旅", True, TEXT_GOLD)
+        surf.blit(ART["setup"], (0, 0))
+
+        # 题名与朱印
+        title = "圆明园 · 时光之旅"
+        img = fonts["huge"].render(title, True, blend(GOLD_LIGHT, PARCHMENT, 0.35))
+        surf.blit(img, img.get_rect(center=(W // 2 + 2, 92)))
+        img = fonts["huge"].render(title, True, VERMILION)
         surf.blit(img, img.get_rect(center=(W // 2, 90)))
-        sub = fonts["normal"].render("蛇棋玩法 × 圆明园历史科普 —— 选择模式开始游戏",
-                                     True, TEXT)
-        surf.blit(sub, sub.get_rect(center=(W // 2, 150)))
+        draw_seal(surf, pygame.Rect(W // 2 + 264, 64, 32, 32), "圆明", fonts["seal"])
+        draw_divider(surf, 270, 690, 132, GOLD)
+        sub = fonts["normal"].render("蛇棋玩法 × 圆明园历史科普 —— 择一模式，共赴三百年时光",
+                                     True, INK_SOFT)
+        surf.blit(sub, sub.get_rect(center=(W // 2, 156)))
+
+        # 规则宣笺
+        rule_box = pygame.Rect(206, 180, 548, 106)
+        pygame.draw.rect(surf, blend(PARCHMENT, (255, 252, 240), 0.5),
+                         rule_box, border_radius=6)
+        pygame.draw.rect(surf, blend(GOLD, PARCHMENT, 0.3),
+                         rule_box, 1, border_radius=6)
+        draw_corner_brackets(surf, rule_box, GOLD_DARK, 10, 1)
         rules = [
             "· 沿三百年时光之路前进，先恰好抵达第 100 格“今日圆明园”者获胜",
             "· 踩到虹桥：前进，并读到一段园林佳话；踩到劫难：后退",
@@ -948,21 +1445,38 @@ def run_setup(surf, fonts):
             "· 掷出 6 点奖励再掷一次",
         ]
         for i, line in enumerate(rules):
-            img = fonts["small"].render(line, True, TEXT_DIM)
-            surf.blit(img, img.get_rect(center=(W // 2, 185 + i * 20)))
+            img = fonts["small"].render(line, True, INK_SOFT)
+            surf.blit(img, (rule_box.x + 20, rule_box.y + 14 + i * 22))
 
         for rect, key, name, desc in rows:
             hover = rect.collidepoint(mouse)
-            pygame.draw.rect(surf, (52, 60, 72) if hover else (40, 46, 56),
-                             rect, border_radius=8)
-            pygame.draw.rect(surf, (90, 100, 115), rect, 1, border_radius=8)
-            surf.blit(fonts["normal"].render(f"[{key}] {name}", True, TEXT),
-                      (rect.x + 16, rect.y + 14))
+            if hover:
+                pygame.draw.rect(surf, blend(LACQUER_DARK, PARCHMENT, 0.15),
+                                 rect.move(0, 3), border_radius=7)
+            pygame.draw.rect(surf, (250, 243, 224) if hover else (243, 235, 214),
+                             rect, border_radius=7)
+            pygame.draw.rect(surf, VERMILION if hover else GOLD_DARK,
+                             rect, 2 if hover else 1, border_radius=7)
+            pygame.draw.rect(surf, VERMILION if hover else GOLD,
+                             (rect.x, rect.y + 6, 4, rect.height - 12),
+                             border_radius=2)
+            badge = pygame.Rect(rect.x + 14, rect.y + 8, 36, 36)
+            pygame.draw.rect(surf, VERMILION if hover else LACQUER,
+                             badge, border_radius=5)
+            pygame.draw.rect(surf, GOLD_LIGHT, badge, 1, border_radius=5)
+            bimg = fonts["big"].render(key, True, PARCHMENT)
+            surf.blit(bimg, bimg.get_rect(center=badge.center))
+            surf.blit(fonts["big"].render(name, True,
+                                          VERMILION if hover else INK),
+                      (rect.x + 64, rect.y + 13))
             surf.blit(fonts["small"].render(desc, True, TEXT_DIM),
-                      (rect.x + 200, rect.y + 18))
+                      (rect.x + 232, rect.y + 19))
+            if hover:
+                arrow = fonts["normal"].render("▸", True, VERMILION)
+                surf.blit(arrow, (rect.right - 28, rect.y + 14))
 
-        hint = fonts["small"].render("按数字键或点击选择，ESC 退出", True, TEXT_DIM)
-        surf.blit(hint, hint.get_rect(center=(W // 2, 640)))
+        hint = fonts["small"].render("按数字键 1~5 或点击选择 · ESC 退出", True, TEXT_DIM)
+        surf.blit(hint, hint.get_rect(center=(W // 2, 646)))
         pygame.display.flip()
         clock.tick(60)
 
